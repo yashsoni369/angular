@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Counter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            min-width: 300px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .counter-display {
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 30px 0;
+            min-height: 60px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 100px;
+        }
+
+        .btn-decrease {
+            background-color: #ff6b6b;
+            color: white;
+        }
+
+        .btn-decrease:hover {
+            background-color: #ff5252;
+            transform: scale(1.05);
+        }
+
+        .btn-reset {
+            background-color: #868e96;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background-color: #748089;
+            transform: scale(1.05);
+        }
+
+        .btn-increase {
+            background-color: #51cf66;
+            color: white;
+        }
+
+        .btn-increase:hover {
+            background-color: #40c057;
+            transform: scale(1.05);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Counter App</h1>
+        <div class="counter-display" id="counterValue">0</div>
+        <div class="button-group">
+            <button class="btn-decrease" onclick="decreaseCounter()">Decrease</button>
+            <button class="btn-reset" onclick="resetCounter()">Reset</button>
+            <button class="btn-increase" onclick="increaseCounter()">Increase</button>
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+
+        function increaseCounter() {
+            count++;
+            updateDisplay();
+        }
+
+        function decreaseCounter() {
+            count--;
+            updateDisplay();
+        }
+
+        function resetCounter() {
+            count = 0;
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            document.getElementById('counterValue').textContent = count;
+        }
+    </script>
+</body>
+</html>
